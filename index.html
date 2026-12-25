@@ -1,0 +1,2288 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scriptorium · 国际标准英文花体字帖</title>
+  <style id="dynamicPageStyle">
+    @page {
+      size: 210mm 297mm;
+      margin: 0;
+    }
+  </style>
+  <style>
+    :root {
+      --bg-page: #f3f4f7;
+      --bg-card: rgba(255, 255, 255, 0.88);
+      --bg-subcard: rgba(244, 246, 250, 0.85);
+      --bg-nav: rgba(250, 251, 253, 0.8);
+      --bg-segment: rgba(118, 118, 128, 0.11);
+      --border-subtle: rgba(15, 23, 42, 0.08);
+      --border-strong: rgba(15, 23, 42, 0.15);
+      --text-primary: #15171c;
+      --text-secondary: #525866;
+      --text-muted: #707786;
+      --accent: #1b4d89;
+      --accent-hover: #143b6b;
+      --accent-tint: rgba(27, 77, 137, 0.1);
+      --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 28px rgba(15, 23, 42, 0.05);
+      --shadow-paper: 0 20px 48px rgba(15, 23, 42, 0.11), 0 2px 8px rgba(15, 23, 42, 0.05);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --text-body: 14px;
+      --text-sm: 13px;
+      --text-heading: 16px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      max-width: 100%;
+      overflow-x: clip;
+      font-family: var(--font-ui);
+      font-size: var(--text-body);
+      color: var(--text-primary);
+      background: var(--bg-page);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    /* Hidden SVG used for exact browser-native glyph & letter-spacing width measurement */
+    .svg-measurer {
+      position: fixed;
+      left: -9999px;
+      top: -9999px;
+      width: 210mm;
+      height: 297mm;
+      visibility: hidden;
+      pointer-events: none;
+      overflow: visible;
+    }
+
+    /* Fixed frosted top bar with 3 centered tabs */
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 60px;
+      z-index: 50;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      padding: 0 24px;
+      background: var(--bg-nav);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      min-width: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    .nav-tabs {
+      display: inline-grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: var(--bg-segment);
+      padding: 3px;
+      border-radius: 10px;
+      gap: 2px;
+      min-width: 288px;
+    }
+
+    .nav-tab {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-ui);
+      font-size: var(--text-body);
+      font-weight: 500;
+      height: 34px;
+      padding: 0 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1), color 160ms ease, box-shadow 160ms ease;
+    }
+
+    .nav-tab:hover {
+      color: var(--text-primary);
+    }
+
+    .nav-tab[aria-selected="true"] {
+      background: #ffffff;
+      color: var(--text-primary);
+      font-weight: 600;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
+    }
+
+    .topbar-right {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      font-size: var(--text-sm);
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Main workspace */
+    .workspace {
+      padding: 86px 24px 72px;
+      min-height: 100vh;
+    }
+
+    .panel {
+      display: none;
+      margin: 0 auto;
+    }
+
+    .panel.is-active {
+      display: block;
+    }
+
+    .panel-narrow {
+      max-width: 760px;
+    }
+
+    .panel-preview {
+      max-width: 980px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-card);
+      padding: 28px 30px;
+    }
+
+    .group {
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .group:first-child {
+      padding-top: 0;
+    }
+
+    .group:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .group-title {
+      margin: 0 0 14px;
+      font-size: var(--text-heading);
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
+    }
+
+    .field {
+      margin-bottom: 15px;
+    }
+
+    .field:last-child {
+      margin-bottom: 0;
+    }
+
+    .field-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      gap: 12px;
+    }
+
+    .label {
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .meta-num {
+      font-size: var(--text-sm);
+      font-weight: 550;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .helper {
+      margin: 6px 0 0;
+      font-size: var(--text-sm);
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    textarea,
+    input[type="text"],
+    input[type="date"],
+    select {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      font-family: var(--font-ui);
+      font-size: var(--text-body);
+      color: var(--text-primary);
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      outline: none;
+      transition: border-color 160ms ease, box-shadow 160ms ease;
+    }
+
+    textarea:focus,
+    input[type="text"]:focus,
+    input[type="date"]:focus,
+    select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-tint);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 148px;
+      line-height: 1.65;
+    }
+
+    select,
+    input[type="date"] {
+      height: 40px;
+      padding: 0 12px;
+      cursor: pointer;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 16px;
+    }
+
+    /* WSC 107 range picker subpanel */
+    .wsc-picker {
+      margin-top: 12px;
+      padding: 14px 16px;
+      background: var(--bg-subcard);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+    }
+
+    .wsc-picker.is-hidden {
+      display: none;
+    }
+
+    .wsc-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .check-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: var(--text-sm);
+      color: var(--text-secondary);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .check-inline input {
+      accent-color: var(--accent);
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+    }
+
+    /* Live specimen strip */
+    .specimen-box {
+      margin-top: 12px;
+      padding: 16px 18px 14px;
+      background: #ffffff;
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .specimen-line {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: #1c2432;
+      line-height: 1.45;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+    }
+
+    .specimen-note {
+      margin-top: 6px;
+      font-size: var(--text-sm);
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .font-upload {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 13px;
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.72);
+      cursor: pointer;
+      font-size: var(--text-sm);
+      color: var(--text-secondary);
+      transition: border-color 160ms ease, background-color 160ms ease;
+    }
+
+    .font-upload:hover {
+      border-color: var(--accent);
+      background: #ffffff;
+    }
+
+    .font-upload input {
+      display: none;
+    }
+
+    .font-upload-cta {
+      color: var(--accent);
+      font-weight: 550;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Segmented controls */
+    .segmented {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: 1fr;
+      background: var(--bg-segment);
+      padding: 3px;
+      border-radius: 9px;
+      gap: 2px;
+      max-width: 100%;
+    }
+
+    .segmented input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .segmented label {
+      text-align: center;
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: var(--text-secondary);
+      padding: 7px 8px;
+      border-radius: 7px;
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+      transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1), color 160ms ease, box-shadow 160ms ease;
+    }
+
+    .segmented input:checked + label {
+      background: #ffffff;
+      color: var(--text-primary);
+      font-weight: 550;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
+    }
+
+    /* Range sliders */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.14);
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.22);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.22);
+      transition: transform 140ms ease;
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.1);
+    }
+
+    /* Swatches */
+    .swatches {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .swatch-option {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      font-size: var(--text-sm);
+      color: var(--text-secondary);
+    }
+
+    .swatch-option input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .swatch-dot {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.14);
+      transition: transform 140ms ease, box-shadow 140ms ease;
+    }
+
+    .swatch-option input:checked + .swatch-dot {
+      box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px var(--accent);
+      transform: scale(1.06);
+    }
+
+    /* Switches */
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 6px 0;
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 42px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider-pill {
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.18);
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 180ms ease;
+    }
+
+    .slider-pill::before {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      left: 2px;
+      top: 2px;
+      background: #ffffff;
+      border-radius: 50%;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
+      transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .switch input:checked + .slider-pill {
+      background: var(--accent);
+    }
+
+    .switch input:checked + .slider-pill::before {
+      transform: translateX(18px);
+    }
+
+    /* Buttons & action footers */
+    .action-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .action-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      appearance: none;
+      border: 1px solid transparent;
+      background: var(--accent);
+      color: #ffffff;
+      font-family: var(--font-ui);
+      font-size: var(--text-body);
+      font-weight: 550;
+      height: 38px;
+      padding: 0 18px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+      transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1), transform 140ms ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.985);
+    }
+
+    .btn-subtle {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--text-primary);
+      font-family: var(--font-ui);
+      font-size: var(--text-sm);
+      font-weight: 500;
+      height: 38px;
+      padding: 0 15px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: background-color 160ms ease, border-color 160ms ease;
+    }
+
+    .btn-subtle:hover {
+      background: #f8f9fb;
+      border-color: rgba(15, 23, 42, 0.28);
+    }
+
+    .link-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-ui);
+      font-size: var(--text-sm);
+      cursor: pointer;
+      padding: 2px 4px;
+      transition: color 140ms ease;
+    }
+
+    .link-btn:hover {
+      color: var(--text-primary);
+    }
+
+    /* Preview bar & sheets */
+    .preview-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 22px;
+      padding: 14px 18px;
+      background: var(--bg-card);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .preview-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .preview-row + .preview-row {
+      padding-top: 12px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .preview-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .preview-meta {
+      font-size: var(--text-sm);
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .preview-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pages-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+      width: 100%;
+    }
+
+    .sheet-frame {
+      background: #ffffff;
+      box-shadow: var(--shadow-paper);
+      border-radius: 3px;
+      overflow: hidden;
+      line-height: 0;
+      max-width: 100%;
+    }
+
+    .sheet-frame svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* Print rules: output sheets cleanly from any tab */
+    @media print {
+      html,
+      body {
+        background: #ffffff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        min-height: 0 !important;
+      }
+
+      .topbar,
+      .svg-measurer,
+      #panelInput,
+      #panelPrint,
+      .preview-bar {
+        display: none !important;
+      }
+
+      .workspace {
+        padding: 0 !important;
+        margin: 0 !important;
+        min-height: 0 !important;
+      }
+
+      #panelPreview {
+        display: block !important;
+        max-width: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      .pages-stack {
+        display: block !important;
+        gap: 0 !important;
+      }
+
+      .sheet-frame {
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        max-width: none !important;
+        width: auto !important;
+        page-break-after: always;
+        break-after: page;
+        overflow: hidden !important;
+      }
+
+      .sheet-frame:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .topbar {
+        grid-template-columns: auto 1fr;
+        padding: 0 14px;
+        gap: 10px;
+      }
+
+      .topbar-right {
+        display: none;
+      }
+
+      .nav-tabs {
+        min-width: 0;
+        width: 100%;
+      }
+
+      .nav-tab {
+        padding: 0 10px;
+        font-size: var(--text-sm);
+      }
+
+      .workspace {
+        padding: 76px 14px 48px;
+      }
+
+      .card {
+        padding: 20px 18px;
+      }
+
+      .grid-2,
+      .wsc-row {
+        grid-template-columns: 1fr;
+      }
+
+      .action-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .action-right {
+        justify-content: flex-end;
+      }
+
+      .sheet-frame {
+        width: 100% !important;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Offscreen vector measurer in exact mm user-unit coordinate space -->
+  <svg id="svgMeasurer" class="svg-measurer" viewBox="0 0 210 297" aria-hidden="true">
+    <text id="measureSvgText" x="0" y="100" dominant-baseline="alphabetic"></text>
+  </svg>
+
+  <header class="topbar">
+    <div class="brand">
+      <h1 class="brand-title">Scriptorium</h1>
+    </div>
+
+    <nav class="nav-tabs" role="tablist" aria-label="主功能切换">
+      <button id="tabInput" class="nav-tab" role="tab" type="button" aria-selected="true" aria-controls="panelInput">输入</button>
+      <button id="tabPreview" class="nav-tab" role="tab" type="button" aria-selected="false" aria-controls="panelPreview">预览</button>
+      <button id="tabPrint" class="nav-tab" role="tab" type="button" aria-selected="false" aria-controls="panelPrint">打印设置</button>
+    </nav>
+
+    <div id="topbarSpec" class="topbar-right">书法练习 · 55° · 共 3 页</div>
+  </header>
+
+  <main class="workspace">
+    <!-- TAB 1: 输入 -->
+    <section id="panelInput" class="panel panel-narrow is-active" role="tabpanel" aria-labelledby="tabInput">
+      <div class="card">
+        <div class="group">
+          <h2 class="group-title">英文内容</h2>
+
+          <div class="field">
+            <div class="field-header">
+              <label for="sampleSelect" class="label">可选内容</label>
+            </div>
+            <select id="sampleSelect">
+              <option value="wsc" selected>小要理问答（107 问全集）</option>
+              <option value="alphabet">国际标准大小写字母</option>
+              <option value="custom">自定义输入</option>
+            </select>
+
+            <!-- WSC 107 Questions Selector -->
+            <div id="wscPicker" class="wsc-picker">
+              <div class="field-header">
+                <label for="wscSectionSelect" class="label">按主题章节快捷选段（覆盖第 1–107 问）</label>
+                <label class="check-inline">
+                  <input id="wscAnswersOnly" type="checkbox" />
+                  仅练答句（省略问句）
+                </label>
+              </div>
+              <select id="wscSectionSelect">
+                <option value="1-2" selected>第 1–2 问 · 人生的首要目的与圣经准则</option>
+                <option value="1-3">第 1–3 问 · 人生目的与圣经核心教导</option>
+                <option value="4-11">第 4–11 问 · 上帝属性、三位一体、预旨与创造护理</option>
+                <option value="12-20">第 12–20 问 · 圣约、人的堕落与罪的苦境</option>
+                <option value="21-28">第 21–28 问 · 救赎主基督的位格、三职与降卑升高</option>
+                <option value="29-38">第 29–38 问 · 救赎的施行（有效恩召、称义、收养、成圣）</option>
+                <option value="39-44">第 39–44 问 · 人的本分与十诫总纲</option>
+                <option value="45-62">第 45–62 问 · 第一至第四诫（爱神）</option>
+                <option value="63-81">第 63–81 问 · 第五至第十诫（爱人）</option>
+                <option value="82-90">第 82–90 问 · 罪的刑罚、信心、悔改与蒙恩之道</option>
+                <option value="91-97">第 91–97 问 · 圣礼（洗礼与圣餐）</option>
+                <option value="98-107">第 98–107 问 · 祷告与主祷文全解</option>
+                <option value="1-107">第 1–107 问 · 全部 107 问完整全集</option>
+              </select>
+
+              <div class="wsc-row">
+                <div>
+                  <div class="field-header">
+                    <label for="wscStartSelect" class="label">起始题号</label>
+                  </div>
+                  <select id="wscStartSelect"></select>
+                </div>
+                <div>
+                  <div class="field-header">
+                    <label for="wscEndSelect" class="label">结束题号</label>
+                  </div>
+                  <select id="wscEndSelect"></select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-header">
+              <label for="textInput" class="label">英文正文（支持自由粘贴，自动换行与分页）</label>
+              <button id="btnClearText" type="button" class="link-btn">清空正文</button>
+            </div>
+            <textarea id="textInput" spellcheck="false" placeholder="在此输入或粘贴任意英文段落、经文或句子..."></textarea>
+            <p id="textStats" class="helper">当前 71 词 · 预计生成 3 页 A4 纵向字帖</p>
+          </div>
+
+          <div class="field grid-2">
+            <div>
+              <div class="field-header">
+                <label for="sheetTitleInput" class="label">字帖标题（页眉左上）</label>
+              </div>
+              <input id="sheetTitleInput" type="text" />
+            </div>
+            <div>
+              <div class="field-header">
+                <label for="sheetSubtitleInput" class="label">出处 / 副标题（页眉左上）</label>
+              </div>
+              <input id="sheetSubtitleInput" type="text" />
+            </div>
+          </div>
+
+          <div class="field grid-2">
+            <div>
+              <div class="field-header">
+                <label for="practiceDateInput" class="label">练习日期（印于页眉右上，留空则印手写横线）</label>
+              </div>
+              <input id="practiceDateInput" type="date" />
+            </div>
+            <div>
+              <div class="field-header">
+                <label for="scribeNameInput" class="label">书写人（印于页眉右上，留空则印签名横线）</label>
+              </div>
+              <input id="scribeNameInput" type="text" placeholder="例如：Howard（留空则打印手写落款线）" />
+            </div>
+          </div>
+        </div>
+
+        <div class="group">
+          <h2 class="group-title">国际标准书写规范与字库</h2>
+
+          <div class="field">
+            <div class="field-header">
+              <label for="scriptSelect" class="label">选择书写体</label>
+              <span id="scriptSpecSummary" class="meta-num">55° · 3:2:3</span>
+            </div>
+            <select id="scriptSelect">
+              <option value="copperplate_snell" selected>英式皇室圆体 · Copperplate（Mac 本机 Snell Roundhand）</option>
+              <option value="chancery_apple">教廷意大利体 · Chancery Italic（Mac 本机 Apple Chancery）</option>
+            </select>
+
+            <div class="specimen-box" aria-label="当前书体实时小样">
+              <div id="specimenLine" class="specimen-line">Q. 1. What is the chief end of man?</div>
+              <div id="specimenNote" class="specimen-note">正在校准本机字库度量…</div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="font-upload" for="customFontInput">
+              <span id="customFontLabel">或导入本地商业/专业字体（.ttf / .otf / .woff2，如 Bickham Script）</span>
+              <span class="font-upload-cta">选择字体文件</span>
+              <input id="customFontInput" type="file" accept=".ttf,.otf,.woff,.woff2" />
+            </label>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <span class="helper" style="margin: 0;">修改实时同步，切换顶部「预览」即可选择书法/日常书写模式并打印。</span>
+          <div class="action-right">
+            <button id="btnGoPreview" type="button" class="btn-primary">查看字帖预览</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: 预览 -->
+    <section id="panelPreview" class="panel panel-preview" role="tabpanel" aria-labelledby="tabPreview">
+      <div class="preview-bar">
+        <div class="preview-row">
+          <div class="preview-group">
+            <span class="label">练习模式</span>
+            <div class="segmented" style="width: 224px;" role="radiogroup" aria-label="练习模式">
+              <input type="radio" name="practiceStyle" id="styleCalligraphy" value="calligraphy" checked />
+              <label for="styleCalligraphy">书法练习</label>
+              <input type="radio" name="practiceStyle" id="styleDaily" value="daily" />
+              <label for="styleDaily">日常书写练习</label>
+            </div>
+          </div>
+
+          <div class="preview-group">
+            <span class="label">行排布</span>
+            <div class="segmented" style="width: 344px;" role="radiogroup" aria-label="字帖行排布模式">
+              <input type="radio" name="practiceMode" id="modeAlternate" value="alternate" checked />
+              <label for="modeAlternate">描临交替</label>
+              <input type="radio" name="practiceMode" id="modeTrace" value="trace" />
+              <label for="modeTrace">全行描红</label>
+              <input type="radio" name="practiceMode" id="modeFade" value="fade" />
+              <label for="modeFade">递减渐隐</label>
+              <input type="radio" name="practiceMode" id="modeBlank" value="blank" />
+              <label for="modeBlank">纯空白格纸</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="preview-row">
+          <div id="previewMeta" class="preview-meta">A4 纵向（210 × 297 mm） · 书法练习 · 55° · 3:2:3 · x = 5.5 mm · 共 3 页</div>
+          <div class="preview-controls">
+            <div class="segmented" style="width: 176px;" role="radiogroup" aria-label="预览缩放">
+              <input type="radio" name="zoomLevel" id="zoom75" value="0.72" />
+              <label for="zoom75">75%</label>
+              <input type="radio" name="zoomLevel" id="zoom100" value="0.92" checked />
+              <label for="zoom100">标准</label>
+              <input type="radio" name="zoomLevel" id="zoom120" value="1.12" />
+              <label for="zoom120">放大</label>
+            </div>
+            <button id="btnPreviewPrint" type="button" class="btn-primary">打印 / 导出 PDF</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="pagesContainer" class="pages-stack"></div>
+    </section>
+
+    <!-- TAB 3: 打印设置（仅保留四项核心设置） -->
+    <section id="panelPrint" class="panel panel-narrow" role="tabpanel" aria-labelledby="tabPrint">
+      <div class="card">
+        <div class="group">
+          <h2 class="group-title">纸张规格与左右页边距</h2>
+          <div class="field grid-2">
+            <div>
+              <div class="field-header">
+                <label for="paperSelect" class="label">纸张规格</label>
+              </div>
+              <select id="paperSelect">
+                <option value="a4_p" selected>A4 纵向（210 × 297 mm）</option>
+                <option value="a4_l">A4 横向（297 × 210 mm，宽幅礼仪页）</option>
+                <option value="b5_p">B5 纵向（176 × 250 mm，精致手账本）</option>
+              </select>
+            </div>
+            <div>
+              <div class="field-header">
+                <label for="marginInput" class="label">左右页边距</label>
+                <span id="marginVal" class="meta-num">18 mm</span>
+              </div>
+              <input id="marginInput" type="range" min="12" max="28" step="1" value="18" />
+            </div>
+          </div>
+        </div>
+
+        <div class="group">
+          <h2 class="group-title">印刷色彩</h2>
+          <div class="field">
+            <div class="field-header">
+              <span class="label">辅助线色彩</span>
+            </div>
+            <div class="swatches" role="radiogroup" aria-label="辅助线色彩">
+              <label class="swatch-option">
+                <input type="radio" name="gridPalette" value="blueprint" checked />
+                <span class="swatch-dot" style="background: #6c98c6;"></span>
+                工程蓝
+              </label>
+              <label class="swatch-option">
+                <input type="radio" name="gridPalette" value="walnut" />
+                <span class="swatch-dot" style="background: #b59472;"></span>
+                胡桃棕
+              </label>
+              <label class="swatch-option">
+                <input type="radio" name="gridPalette" value="graphite" />
+                <span class="swatch-dot" style="background: #8a909b;"></span>
+                石墨灰
+              </label>
+              <label class="swatch-option">
+                <input type="radio" name="gridPalette" value="sage" />
+                <span class="swatch-dot" style="background: #76a28d;"></span>
+                松烟绿
+              </label>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-header">
+              <label for="traceOpacityInput" class="label">描红墨色深浅</label>
+              <span id="traceOpacityVal" class="meta-num">28%</span>
+            </div>
+            <input id="traceOpacityInput" type="range" min="10" max="75" step="1" value="28" />
+            <p class="helper">建议保持在 25%–32%，打印后既清晰可读又便于黑墨或胡桃墨覆盖描红。</p>
+          </div>
+        </div>
+
+        <div class="group">
+          <h2 class="group-title">页眉与光学微调</h2>
+          <div class="field">
+            <div class="toggle-row">
+              <label for="showHeaderToggle" class="label">打印页眉（标题、日期、书写人）与规格脚标</label>
+              <label class="switch">
+                <input id="showHeaderToggle" type="checkbox" checked />
+                <span class="slider-pill"></span>
+              </label>
+            </div>
+            <div class="toggle-row">
+              <label for="showXBandToggle" class="label">主体区（x-height）极淡底纹标识</label>
+              <label class="switch">
+                <input id="showXBandToggle" type="checkbox" checked />
+                <span class="slider-pill"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="field grid-2" style="margin-top: 12px;">
+            <div>
+              <div class="field-header">
+                <label for="scaleAdjust" class="label">字号光学倍率</label>
+                <span id="scaleAdjustVal" class="meta-num">100%</span>
+              </div>
+              <input id="scaleAdjust" type="range" min="75" max="135" step="1" value="100" />
+            </div>
+            <div>
+              <div class="field-header">
+                <label for="baselineOffset" class="label">基线垂直微调</label>
+                <span id="baselineOffsetVal" class="meta-num">0.0 mm</span>
+              </div>
+              <input id="baselineOffset" type="range" min="-2.0" max="2.0" step="0.1" value="0" />
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-header">
+              <label for="trackingInput" class="label">字符间距微调（自动重新折行，绝不超出右格线）</label>
+              <span id="trackingVal" class="meta-num">0.00 mm</span>
+            </div>
+            <input id="trackingInput" type="range" min="-0.5" max="2.0" step="0.05" value="0" />
+          </div>
+        </div>
+
+        <div class="action-row">
+          <div>
+            <div id="printSummary" class="meta-num">A4 纵向 · 共 3 页 · 单页 8 行标准格</div>
+            <p class="helper" style="margin-top: 3px;">打印弹窗中请选择「缩放 100% / 无边距」并勾选「背景图形」，确保 1:1 真实毫米比例。</p>
+          </div>
+          <div class="action-right">
+            <button id="btnDownloadSvg" type="button" class="btn-subtle">导出 SVG</button>
+            <button id="btnPrintNow" type="button" class="btn-primary">立即打印 / 导出 PDF</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const SVG_NS = "http://www.w3.org/2000/svg";
+
+      // Complete 1647 Westminster Shorter Catechism (All 107 Questions & Answers)
+      const WSC_107 = [[1,"What is the chief end of man?","Man's chief end is to glorify God, and to enjoy him for ever."],[2,"What rule hath God given to direct us how we may glorify and enjoy him?","The Word of God, which is contained in the Scriptures of the Old and New Testaments, is the only rule to direct us how we may glorify and enjoy him."],[3,"What do the Scriptures principally teach?","The Scriptures principally teach what man is to believe concerning God, and what duty God requires of man."],[4,"What is God?","God is a Spirit, infinite, eternal, and unchangeable in his being, wisdom, power, holiness, justice, goodness, and truth."],[5,"Are there more Gods than one?","There is but one only, the living and true God."],[6,"How many persons are there in the Godhead?","There are three persons in the Godhead; the Father, the Son, and the Holy Ghost; and these three are one God, the same in substance, equal in power and glory."],[7,"What are the decrees of God?","The decrees of God are, his eternal purpose, according to the counsel of his will, whereby, for his own glory, he hath foreordained whatsoever comes to pass."],[8,"How doth God execute his decrees?","God executeth his decrees in the works of creation and providence."],[9,"What is the work of creation?","The work of creation is, God's making all things of nothing, by the word of his power, in the space of six days, and all very good."],[10,"How did God create man?","God created man male and female, after his own image, in knowledge, righteousness, and holiness, with dominion over the creatures."],[11,"What are God's works of providence?","God's works of providence are, his most holy, wise, and powerful preserving and governing all his creatures, and all their actions."],[12,"What special act of providence did God exercise toward man in the estate wherein he was created?","When God had created man, he entered into a covenant of life with him, upon condition of perfect obedience; forbidding him to eat of the tree of the knowledge of good and evil, upon pain of death."],[13,"Did our first parents continue in the estate wherein they were created?","Our first parents, being left to the freedom of their own will, fell from the estate wherein they were created, by sinning against God."],[14,"What is sin?","Sin is any want of conformity unto, or transgression of, the law of God."],[15,"What was the sin whereby our first parents fell from the estate wherein they were created?","The sin whereby our first parents fell from the estate wherein they were created, was their eating the forbidden fruit."],[16,"Did all mankind fall in Adam's first transgression?","The covenant being made with Adam, not only for himself, but for his posterity; all mankind, descending from him by ordinary generation, sinned in him, and fell with him, in his first transgression."],[17,"Into what estate did the fall bring mankind?","The fall brought mankind into an estate of sin and misery."],[18,"Wherein consists the sinfulness of that estate whereinto man fell?","The sinfulness of that estate whereinto man fell, consists in the guilt of Adam's first sin, the want of original righteousness, and the corruption of his whole nature, which is commonly called original sin; together with all actual transgressions which proceed from it."],[19,"What is the misery of that estate whereinto man fell?","All mankind by their fall lost communion with God, are under his wrath and curse, and so made liable to all miseries in this life, to death itself, and to the pains of hell for ever."],[20,"Did God leave all mankind to perish in the estate of sin and misery?","God having, out of his mere good pleasure, from all eternity, elected some to everlasting life did enter into a covenant of grace, to deliver them out of the estate of sin and misery, and to bring them into an estate of salvation by a Redeemer."],[21,"Who is the Redeemer of God's elect?","The only Redeemer of God's elect is the Lord Jesus Christ, who, being the eternal Son of God, became man and so was, and continueth to be, God and man in two distinct natures, and one person, forever."],[22,"How did Christ, being the Son of God, become man?","Christ, the Son of God, became man, by taking to himself a true body, and a reasonable soul, being conceived by the power of the Holy Ghost, in the womb of the virgin Mary, and born of her yet without sin."],[23,"What offices doth Christ execute as our Redeemer?","Christ, as our Redeemer, executeth the offices of a prophet, of a priest, and of a king, both in his estate of humiliation and exaltation."],[24,"How doth Christ execute the office of a prophet?","Christ executeth the office of a prophet, in revealing to us, by his Word and Spirit the will of God for our salvation."],[25,"How doth Christ execute the office of a priest?","Christ executeth the office of a priest, in his once offering up of himself a sacrifice to satisfy divine justice, and reconcile us to God; and in making continual intercession for us."],[26,"How doth Christ execute the office of a king?","Christ executeth the office of a king, in subduing us to himself, in ruling and defending us, and in restraining and conquering all his and our enemies."],[27,"Wherein did Christ's humiliation consist?","Christ's humiliation consisted in his being born, and that in a low condition, made under the law, undergoing the miseries of this life, the wrath of God, and the cursed death of the cross; in being buried, and continuing under the power of death for a time."],[28,"Wherein consisteth Christ's exaltation?","Christ's exaltation consisteth in his rising again from the dead on the third day, in ascending up into heaven, in sitting at the right hand of God the Father, and in coming to judge the world at the last day."],[29,"How are we made partakers of the redemption purchased by Christ?","We are made partakers of the redemption purchased by Christ, by the effectual application of it to us by his Holy Spirit."],[30,"How doth the Spirit apply to us the redemption purchased by Christ?","The Spirit applieth to us the redemption purchased by Christ, by working faith in us, and thereby uniting us to Christ in our effectual calling."],[31,"What is effectual calling?","Effectual calling is the work of God's Spirit, whereby, convincing us of our sin and misery, enlightening our minds in the knowledge of Christ, and renewing our wills, he doth persuade and enable us to embrace Jesus Christ, freely offered to us in the gospel."],[32,"What benefits do they that are effectually called partake of in this life?","They that are effectually called do in this life partake of justification, adoption, and sanctification, and the several benefits which in this life do either accompany or flow from them."],[33,"What is justification?","Justification is an act of God's free grace, wherein he pardoneth all our sins, and accepteth us as righteous in his sight, only for the righteousness of Christ imputed to us, and received by faith alone."],[34,"What is adoption?","Adoption is an act of God's free grace, whereby we are received into the number, and have a right to all the privileges, of the sons of God."],[35,"What is sanctification?","Sanctification is the work of God's free grace, whereby we are renewed in the whole man after the image of God, and are enabled more and more to die unto sin, and live unto righteousness."],[36,"What are the benefits which in this life do accompany or flow from justification, adoption, and sanctification?","The benefits which in this life do accompany or flow from justification, adoption, and sanctification, are, assurance of God's love, peace of conscience, joy in the Holy Ghost, increase of grace, and perseverance therein to the end."],[37,"What benefits do believers receive from Christ at death?","The souls of believers are at their death made perfect in holiness, and do immediately pass into glory; and their bodies, being still united to Christ, do rest in their graves till the resurrection."],[38,"What benefits do believers receive from Christ at the resurrection?","At the resurrection, believers being raised up in glory, shall be openly acknowledged and acquitted in the day of judgment, and made perfectly blessed in the full enjoying of God to all eternity."],[39,"What is the duty which God requireth of man?","The duty which God requireth of man, is obedience to his revealed will."],[40,"What did God at first reveal to man for the rule of his obedience?","The rule which God at first revealed to man for his obedience, was the moral law."],[41,"Wherein is the moral law summarily comprehended?","The moral law is summarily comprehended in the ten commandments."],[42,"What is the sum of the ten commandments?","The sum of the ten commandments is, To love the Lord our God with all our heart, with all our soul, with all our strength, and with all our mind; and our neighbour as ourselves."],[43,"What is the preface to the ten commandments?","The preface to the ten commandments is in these words, I am the Lord thy God, which have brought thee out of the land of Egypt, out of the house of bondage."],[44,"What doth the preface to the ten commandments teach us?","The preface to the ten commandments teacheth us, That because God is the Lord, and our God, and Redeemer, therefore we are bound to keep all his commandments."],[45,"Which is the first commandment?","The first commandment is, Thou shalt have no other gods before me."],[46,"What is required in the first commandment?","The first commandment requireth us to know and acknowledge God to be the only true God, and our God; and to worship and glorify him accordingly."],[47,"What is forbidden in the first commandment?","The first commandment forbiddeth the denying, or not worshipping and glorifying the true God as God, and our God; and the giving of that worship and glory to any other, which is due to him alone."],[48,"What are we specially taught by these words, 'before me', in the first commandment?","These words, before me, in the first commandment teach us, that God, who seeth all things, taketh notice of, and is much displeased with, the sin of having any other God."],[49,"Which is the second commandment?","The second commandment is, Thou shalt not make unto thee any graven image, or any likeness of anything that is in heaven above, or that is in the earth beneath, or that is in the water under the earth: thou shalt not bow down thy self to them, nor serve them: for I the Lord thy God am a jealous God, visiting the iniquity of the fathers upon the children unto the third and fourth generation of them that hate me; and showing mercy unto thousands of them that love me, and keep my commandments."],[50,"What is required in the second commandment?","The second commandment requireth the receiving, observing, and keeping pure and entire, all such religious worship and ordinances as God hath appointed in his Word."],[51,"What is forbidden in the second commandment?","The second commandment forbiddeth the worshipping of God by images, or any other way not appointed in his Word."],[52,"What are the reasons annexed to the second commandment?","The reasons annexed to the second commandment are, God's sovereignty over us, his propriety in us, and the zeal he hath to his own worship."],[53,"Which is the third commandment?","The third commandment is, Thou shalt not take the name of the Lord thy God in vain; for the Lord will not hold him guiltless that taketh his name in vain."],[54,"What is required in the third commandment?","The third commandment requireth the holy and reverend use of God's names, titles, attributes, ordinances, Word, and works."],[55,"What is forbidden in the third commandment?","The third commandment forbiddeth all profaning or abusing of anything whereby God maketh himself known."],[56,"What is the reason annexed to the third commandment?","The reason annexed to the third commandment is, that however the breakers of this commandment may escape punishment from men, yet the Lord our God will not suffer them to escape his righteous judgment."],[57,"Which is the fourth commandment?","The fourth commandment is, Remember the sabbath day, to keep it holy. Six days shalt thou labor, and do all thy work; but the seventh day is the sabbath of the Lord thy God: in it thou shalt not do any work, thou, nor thy son, nor thy daughter, thy manservant, nor thy maidservant, nor thy cattle, nor thy stranger that is within thy gates. For in six days the Lord made heaven and earth, the sea, and all that in them is, and rested the seventh day: wherefore the Lord blessed the sabbath day, and hallowed it."],[58,"What is required in the fourth commandment?","The fourth commandment requireth the keeping holy to God such set times as he hath appointed in his Word; expressly one whole day in seven, to be a holy sabbath to himself."],[59,"Which day of the seven hath God appointed to be the weekly sabbath?","From the beginning of the world to the resurrection of Christ, God appointed the seventh day of the week to be the weekly sabbath; and the first day of the week ever since, to continue to the end of the world, which is the Christian sabbath."],[60,"How is the sabbath to be sanctified?","The sabbath is to be sanctified by a holy resting all that day, even from such worldly employments and recreations as are lawful on other days; and spending the whole time in the public and private exercises of God's worship, except so much as is to be taken up in the works of necessity and mercy."],[61,"What is forbidden in the fourth commandment?","The fourth commandment forbiddeth the omission or careless performance of the duties required, and the profaning the day by idleness, or doing that which is in itself sinful, or by unnecessary thoughts, words, or works, about our worldly employments or recreations."],[62,"What are the reasons annexed to the fourth commandment?","The reasons annexed to the fourth commandment are, God's allowing us six days of the week for our own employments, his challenging a special propriety in the seventh, his own example, and his blessing the sabbath day."],[63,"Which is the fifth commandment?","The fifth commandment is, Honour thy father and thy mother; that thy days may be long upon the land which the Lord thy God giveth thee."],[64,"What is required in the fifth commandment?","The fifth commandment requireth the preserving the honor, and performing the duties, belonging to everyone in their several places and relations, as superiors, inferiors, or equals."],[65,"What is forbidden in the fifth commandment?","The fifth commandment forbiddeth the neglecting of, or doing anything against, the honor and duty which belongeth to everyone in their several places and relations."],[66,"What is the reason annexed to the fifth commandment?","The reason annexed to the fifth commandment is, a promise of long life and prosperity (as far as it shall serve for God's glory and their own good) to all such as keep this commandment."],[67,"Which is the sixth commandment?","The sixth commandment is, Thou shalt not kill."],[68,"What is required in the sixth commandment?","The sixth commandment requireth all lawful endeavors to preserve our own life, and the life of others."],[69,"What is forbidden in the sixth commandment?","The sixth commandment forbiddeth the taking away of our own life, or the life of our neighbour, unjustly, or whatsoever tendeth thereunto."],[70,"Which is the seventh commandment?","The seventh commandment is, Thou shalt not commit adultery."],[71,"What is required in the seventh commandment?","The seventh commandment requireth the preservation of our own and our neighbour's chastity, in heart, speech, and behavior."],[72,"What is forbidden in the seventh commandment?","The seventh commandment forbiddeth all unchaste thoughts, words, and actions."],[73,"Which is the eighth commandment?","The eighth commandment is, Thou shalt not steal."],[74,"What is required in the eighth commandment?","The eighth commandment requireth the lawful procuring and furthering the wealth and outward estate of ourselves and others."],[75,"What is forbidden in the eighth commandment?","The eighth commandment forbiddeth whatsoever doth, or may, unjustly hinder our own, or our neighbour's, wealth or outward estate."],[76,"Which is the ninth commandment?","The ninth commandment is, Thou shalt not bear false witness against thy neighbour."],[77,"What is required in the ninth commandment?","The ninth commandment requireth the maintaining and promoting of truth between man and man, and of our own and our neighbour's good name, especially in witness bearing."],[78,"What is forbidden in the ninth commandment?","The ninth commandment forbiddeth whatsoever is prejudicial to truth, or injurious to our own, or our neighbour's, good name."],[79,"Which is the tenth commandment?","The tenth commandment is, Thou shalt not covet thy neighbour's house, thou shalt not covet thy neighbour's wife, nor his manservant, nor his maidservant, nor his ox, nor his ass, nor anything that is thy neighbour's."],[80,"What is required in the tenth commandment?","The tenth commandment requireth full contentment with our own condition, with a right and charitable frame of spirit toward our neighbour, and all that is his."],[81,"What is forbidden in the tenth commandment?","The tenth commandment forbiddeth all discontentment with our own estate, envying or grieving at the good of our neighbour, and all inordinate motions and affections to anything that is his."],[82,"Is any man able perfectly to keep the commandments of God?","No mere man, since the fall, is able in this life perfectly to keep the commandments of God, but doth daily break them in thought, word, and deed."],[83,"Are all transgressions of the law equally heinous?","Some sins in themselves, and by reason of several aggravations, are more heinous in the sight of God than others."],[84,"What doth every sin deserve?","Every sin deserveth God's wrath and curse, both in this life, and that which is to come."],[85,"What doth God require of us, that we may escape his wrath and curse, due to us for sin?","To escape the wrath and curse of God, due to us for sin, God requireth of us faith in Jesus Christ, repentance unto life, with the diligent use of all the outward means whereby Christ communicateth to us the benefits of redemption."],[86,"What is faith in Jesus Christ?","Faith in Jesus Christ is a saving grace, whereby we receive and rest upon him alone for salvation, as he is offered to us in the gospel."],[87,"What is repentance unto life?","Repentance unto life is a saving grace, whereby a sinner, out of a true sense of his sin, and apprehension of the mercy of God in Christ, doth, with grief and hatred of his sin, turn from it unto God, with full purpose of, and endeavour after, new obedience."],[88,"What are the outward and ordinary means whereby Christ communicateth to us the benefits of redemption?","The outward and ordinary means whereby Christ communicateth to us the benefits of redemption are, his ordinances, especially the Word, sacraments, and prayer; all which are made effectual to the elect for salvation."],[89,"How is the Word made effectual to salvation?","The Spirit of God maketh the reading, but especially the preaching of the Word, an effectual means of convincing and converting sinners, and of building them up in holiness and comfort, through faith, unto salvation."],[90,"How is the Word to be read and heard, that it may become effectual to salvation?","That the Word may become effectual to salvation, we must attend thereunto with diligence, preparation, and prayer; receive it with faith and love, lay it up in our hearts, and practice it in our lives."],[91,"How do the sacraments become effectual means of salvation?","The sacraments become effectual means of salvation, not from any virtue in them, or in him that doth administer them; but only by the blessing of Christ, and the working of his Spirit in them that by faith receive them."],[92,"What is a sacrament?","A sacrament is an holy ordinance instituted by Christ; wherein, by sensible signs, Christ, and the benefits of the new covenant, are represented, sealed, and applied to believers."],[93,"Which are the sacraments of the New Testament?","The sacraments of the New Testament are, Baptism, and the Lord's Supper."],[94,"What is Baptism?","Baptism is a sacrament, wherein the washing with water in the name of the Father, and of the Son, and of the Holy Ghost, doth signify and seal our ingrafting into Christ, and partaking of the benefits of the covenant of grace, and our engagement to be the Lord's."],[95,"To whom is Baptism to be administered?","Baptism is not to be administered to any that are out of the visible church, till they profess their faith in Christ, and obedience to him; but the infants of such as are members of the visible church are to be baptized."],[96,"What is the Lord's Supper?","The Lord's Supper is a sacrament, wherein, by giving and receiving bread and wine, according to Christ's appointment, his death is showed forth; and the worthy receivers are, not after a corporal and carnal manner, but by faith, made partakers of his body and blood, with all his benefits, to their spiritual nourishment, and growth in grace."],[97,"What is required for the worthy receiving of the Lord's Supper?","It is required of them that would worthily partake of the Lord's Supper, that they examine themselves of their knowledge to discern the Lord's body, of their faith to feed upon him, of their repentance, love, and new obedience; lest, coming unworthily, they eat and drink judgment to themselves."],[98,"What is prayer?","Prayer is an offering up of our desires unto God, for things agreeable to his will, in the name of Christ, with confession of our sins, and thankful acknowledgement of his mercies."],[99,"What rule hath God given for our direction in prayer?","The whole Word of God is of use to direct us in prayer; but the special rule of direction is that form of prayer which Christ taught his disciples, commonly called The Lord's Prayer."],[100,"What doth the preface of the Lord's Prayer teach us?","The preface of the Lord's Prayer, which is, Our Father which art in heaven, teacheth us to draw near to God with all holy reverence and confidence, as children to a father, able and ready to help us; and that we should pray with and for others."],[101,"What do we pray for in the first petition?","In the first petition, which is, Hallowed be thy name, we pray, that God would enable us, and others, to glorify him in all that whereby he maketh himself known; and that he would dispose all things to his own glory."],[102,"What do we pray for in the second petition?","In the second petition, which is, Thy kingdom come, we pray, that Satan's kingdom may be destroyed; and that the kingdom of grace may be advanced, ourselves and others brought into it, and kept in it; and that the kingdom of glory may be hastened."],[103,"What do we pray for in the third petition?","In the third petition, which is, Thy will be done in earth, as it is in heaven, we pray, that God, by his grace, would make us able and willing to know, obey, and submit to his will in all things, as the angels do in heaven."],[104,"What do we pray for in the fourth petition?","In the fourth petition, which is, Give us this day our daily bread, we pray that of God's free gift we may receive a competent portion of the good things of this life, and enjoy his blessing with them."],[105,"What do we pray for in the fifth petition?","In the fifth petition, which is, And forgive us our debts, as we forgive our debtors, we pray that God, for Christ's sake, would freely pardon all our sins; which we are the rather encouraged to ask, because by his grace we are enabled from the heart to forgive others."],[106,"What do we pray for in the sixth petition?","In the sixth petition, which is, And lead us not into temptation, but deliver us from evil, we pray, that God would either keep us from being tempted to sin, or support and deliver us when we are tempted."],[107,"What doth the conclusion of the Lord's Prayer teach us?","The conclusion of the Lord's Prayer, which is, For thine is the kingdom, and the power, and the glory, for ever, Amen. teacheth us to take our encouragement in prayer from God only, and in our prayers to praise him, ascribing kingdom, power, and glory to him; and, in testimony of our desire, and assurance to be heard, we say, Amen."]];
+
+      const PAPERS = {
+        a4_p: { label: "A4 纵向", w: 210, h: 297 },
+        a4_l: { label: "A4 横向", w: 297, h: 210 },
+        b5_p: { label: "B5 纵向", w: 176, h: 250 }
+      };
+
+      const OTHER_SAMPLES = {
+        alphabet: {
+          title: "Exemplar Alphabet",
+          subtitle: "Standard Majuscules & Minuscules",
+          text:
+            "A B C D E F G H I J K L M\n" +
+            "N O P Q R S T U V W X Y Z\n" +
+            "a b c d e f g h i j k l m\n" +
+            "n o p q r s t u v w x y z\n" +
+            "Aa Bb Cc Dd Ee Ff Gg Hh Ii Jj Kk Ll Mm\n" +
+            "Nn Oo Pp Qq Rr Ss Tt Uu Vv Ww Xx Yy Zz"
+        }
+      };
+
+      const SCRIPTS = {
+        copperplate_snell: {
+          label: "英式皇室圆体 · Copperplate",
+          fontFamily: "'Snell Roundhand', 'Brush Script MT', cursive",
+          primaryCheckFont: "Snell Roundhand",
+          activeNote: "Mac 本机殿堂级英式皇室圆体 Snell Roundhand（源自 17 世纪 Charles Snell，离线秒开）",
+          fallbackNote: "未检测到本机 Snell Roundhand，已回退至系统花体；您也可导入本地字体文件",
+          slant: 55,
+          ratio: "3:2:3",
+          defaultX: 5.5,
+          specimenSize: 28
+        },
+        chancery_apple: {
+          label: "教廷意大利体 · Chancery Italic",
+          fontFamily: "'Apple Chancery', 'Palatino', Georgia, serif",
+          primaryCheckFont: "Apple Chancery",
+          activeNote: "文艺复兴宫廷教廷意大利体 Apple Chancery（Mac 本机内置，优雅流畅兼顾日常书写）",
+          fallbackNote: "未检测到本机 Apple Chancery，已回退至古典衬线体；您也可导入本地字体文件",
+          slant: 80,
+          ratio: "2:2:2",
+          defaultX: 5.0,
+          specimenSize: 24
+        }
+      };
+
+      const PALETTES = {
+        blueprint: {
+          main: "#6d98c5",
+          secondary: "#a5c3e0",
+          slant: "#c4d9ed",
+          band: "rgba(109, 152, 197, 0.065)",
+          ink: "#1c2330",
+          header: "#1d3557"
+        },
+        walnut: {
+          main: "#b3916e",
+          secondary: "#d1ba9f",
+          slant: "#e4d4c0",
+          band: "rgba(179, 145, 110, 0.07)",
+          ink: "#2c221b",
+          header: "#59412b"
+        },
+        graphite: {
+          main: "#8a909b",
+          secondary: "#bcc1ca",
+          slant: "#d4d8df",
+          band: "rgba(138, 144, 155, 0.065)",
+          ink: "#1a1c20",
+          header: "#333740"
+        },
+        sage: {
+          main: "#76a28d",
+          secondary: "#a9c9b9",
+          slant: "#cde0d6",
+          band: "rgba(118, 162, 141, 0.07)",
+          ink: "#1c2823",
+          header: "#2e5443"
+        }
+      };
+
+      function getTodayISO() {
+        const d = new Date();
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, "0");
+        const day = String(d.getDate()).padStart(2, "0");
+        return `${y}-${m}-${day}`;
+      }
+
+      const state = {
+        activeTab: "input",
+        sampleKey: "wsc",
+        wscStart: 1,
+        wscEnd: 2,
+        wscAnswersOnly: false,
+        practiceStyle: "calligraphy", // calligraphy | daily
+        scriptKey: "copperplate_snell",
+        customFontName: null,
+        text: "",
+        sheetTitle: "",
+        sheetSubtitle: "",
+        practiceDate: getTodayISO(),
+        scribeName: "",
+        paperKey: "a4_p",
+        marginXMm: 18,
+        slantDeg: 55,
+        ratioStr: "3:2:3",
+        xHeightMm: 5.5,
+        rowGapMm: 4.5,
+        slantStepMm: 10,
+        practiceMode: "alternate", // alternate | trace | fade | blank
+        traceOpacity: 0.28,
+        paletteKey: "blueprint",
+        showHeader: true,
+        showXBand: true,
+        scaleAdjustPct: 100,
+        baselineOffsetMm: 0,
+        trackingMm: 0,
+        zoom: 0.92
+      };
+
+      const el = {
+        dynamicPageStyle: document.getElementById("dynamicPageStyle"),
+        measureSvgText: document.getElementById("measureSvgText"),
+        topbarSpec: document.getElementById("topbarSpec"),
+        tabs: {
+          input: document.getElementById("tabInput"),
+          preview: document.getElementById("tabPreview"),
+          print: document.getElementById("tabPrint")
+        },
+        panels: {
+          input: document.getElementById("panelInput"),
+          preview: document.getElementById("panelPreview"),
+          print: document.getElementById("panelPrint")
+        },
+        sampleSelect: document.getElementById("sampleSelect"),
+        wscPicker: document.getElementById("wscPicker"),
+        wscSectionSelect: document.getElementById("wscSectionSelect"),
+        wscStartSelect: document.getElementById("wscStartSelect"),
+        wscEndSelect: document.getElementById("wscEndSelect"),
+        wscAnswersOnly: document.getElementById("wscAnswersOnly"),
+        textInput: document.getElementById("textInput"),
+        btnClearText: document.getElementById("btnClearText"),
+        textStats: document.getElementById("textStats"),
+        sheetTitleInput: document.getElementById("sheetTitleInput"),
+        sheetSubtitleInput: document.getElementById("sheetSubtitleInput"),
+        practiceDateInput: document.getElementById("practiceDateInput"),
+        scribeNameInput: document.getElementById("scribeNameInput"),
+        scriptSelect: document.getElementById("scriptSelect"),
+        scriptSpecSummary: document.getElementById("scriptSpecSummary"),
+        specimenLine: document.getElementById("specimenLine"),
+        specimenNote: document.getElementById("specimenNote"),
+        customFontInput: document.getElementById("customFontInput"),
+        customFontLabel: document.getElementById("customFontLabel"),
+        btnGoPreview: document.getElementById("btnGoPreview"),
+        previewMeta: document.getElementById("previewMeta"),
+        pagesContainer: document.getElementById("pagesContainer"),
+        btnPreviewPrint: document.getElementById("btnPreviewPrint"),
+        paperSelect: document.getElementById("paperSelect"),
+        marginInput: document.getElementById("marginInput"),
+        marginVal: document.getElementById("marginVal"),
+        traceOpacityInput: document.getElementById("traceOpacityInput"),
+        traceOpacityVal: document.getElementById("traceOpacityVal"),
+        showHeaderToggle: document.getElementById("showHeaderToggle"),
+        showXBandToggle: document.getElementById("showXBandToggle"),
+        scaleAdjust: document.getElementById("scaleAdjust"),
+        scaleAdjustVal: document.getElementById("scaleAdjustVal"),
+        baselineOffset: document.getElementById("baselineOffset"),
+        baselineOffsetVal: document.getElementById("baselineOffsetVal"),
+        trackingInput: document.getElementById("trackingInput"),
+        trackingVal: document.getElementById("trackingVal"),
+        printSummary: document.getElementById("printSummary"),
+        btnDownloadSvg: document.getElementById("btnDownloadSvg"),
+        btnPrintNow: document.getElementById("btnPrintNow")
+      };
+
+      const measureCanvas = document.createElement("canvas");
+      const measureCtx = measureCanvas.getContext("2d");
+
+      function populateWscNumberSelects() {
+        const fragStart = document.createDocumentFragment();
+        const fragEnd = document.createDocumentFragment();
+        for (const [num, q] of WSC_107) {
+          const shortQ = q.length > 34 ? `${q.slice(0, 34)}…` : q;
+          const label = `Q.${num}  ${shortQ}`;
+          const opt1 = document.createElement("option");
+          opt1.value = String(num);
+          opt1.textContent = label;
+          fragStart.appendChild(opt1);
+
+          const opt2 = document.createElement("option");
+          opt2.value = String(num);
+          opt2.textContent = label;
+          fragEnd.appendChild(opt2);
+        }
+        el.wscStartSelect.appendChild(fragStart);
+        el.wscEndSelect.appendChild(fragEnd);
+      }
+
+      function applyWscRangeToText() {
+        let s = Math.max(1, Math.min(107, Number(state.wscStart) || 1));
+        let e = Math.max(1, Math.min(107, Number(state.wscEnd) || s));
+        if (e < s) {
+          e = s;
+          state.wscEnd = e;
+        }
+        const slice = WSC_107.slice(s - 1, e);
+        const lines = [];
+        for (const [num, q, a] of slice) {
+          if (state.wscAnswersOnly) {
+            lines.push(`A. ${num}. ${a}`);
+          } else {
+            lines.push(`Q. ${num}. ${q}`);
+            lines.push(`A. ${a}`);
+          }
+        }
+        state.text = lines.join("\n");
+        state.sheetTitle = s === e
+          ? `Westminster Shorter Catechism · Q. ${s}`
+          : `Westminster Shorter Catechism · Q. ${s}–${e}`;
+        state.sheetSubtitle = "Westminster Assembly (1647) · Standard English Edition";
+      }
+
+      function applyPracticeStyleGeometry() {
+        const cfg = SCRIPTS[state.scriptKey];
+        const baseSlant = cfg ? cfg.slant : 55;
+        if (state.practiceStyle === "daily") {
+          state.slantDeg = baseSlant;
+          state.ratioStr = "2:2:2";
+          state.xHeightMm = 3.5;
+          state.rowGapMm = 2.0;
+          state.slantStepMm = 8;
+        } else {
+          state.slantDeg = baseSlant;
+          state.ratioStr = cfg ? cfg.ratio : "3:2:3";
+          state.xHeightMm = cfg ? cfg.defaultX : 5.5;
+          state.rowGapMm = 4.5;
+          state.slantStepMm = 10;
+        }
+      }
+
+      function switchTab(tabKey) {
+        state.activeTab = tabKey;
+        for (const key of ["input", "preview", "print"]) {
+          const isCurrent = key === tabKey;
+          el.tabs[key].setAttribute("aria-selected", String(isCurrent));
+          el.panels[key].classList.toggle("is-active", isCurrent);
+        }
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }
+
+      function getActiveFontFamily() {
+        if (state.scriptKey === "custom" && state.customFontName) {
+          return `'${state.customFontName}', 'Snell Roundhand', cursive`;
+        }
+        return SCRIPTS[state.scriptKey].fontFamily;
+      }
+
+      function getActiveScriptLabel() {
+        if (state.scriptKey === "custom" && state.customFontName) {
+          return `自定义 · ${state.customFontName}`;
+        }
+        return SCRIPTS[state.scriptKey].label;
+      }
+
+      function isFontActuallyAvailable(fontName) {
+        const probe = "mmmmmmlliHgyQ";
+        measureCtx.font = "72px monospace";
+        const fallbackW = measureCtx.measureText(probe).width;
+        measureCtx.font = `72px '${fontName}', monospace`;
+        const targetW = measureCtx.measureText(probe).width;
+        return Math.abs(targetW - fallbackW) > 1.5;
+      }
+
+      function calibrateFontMetrics(fontFamily) {
+        const refSize = 200;
+        measureCtx.font = `${refSize}px ${fontFamily}`;
+        measureCtx.textBaseline = "alphabetic";
+
+        const samples = ["x", "n", "o", "a"];
+        let totalAsc = 0;
+        let count = 0;
+        for (const ch of samples) {
+          const m = measureCtx.measureText(ch);
+          if (typeof m.actualBoundingBoxAscent === "number" && m.actualBoundingBoxAscent > 10) {
+            totalAsc += m.actualBoundingBoxAscent;
+            count++;
+          }
+        }
+        const opticalXRatio = count > 0 ? totalAsc / count / refSize : 0.42;
+        const safeRatio = Math.min(Math.max(opticalXRatio, 0.16), 0.72);
+        return {
+          opticalXRatio: safeRatio,
+          fontSizeMm: (state.xHeightMm / safeRatio) * (state.scaleAdjustPct / 100)
+        };
+      }
+
+      // Exact SVG user-unit width measurement (includes letter-spacing AND italic right-side overhang!)
+      function measureTextMm(str, fontFamily, fontSizeMm) {
+        if (!str) return 0;
+        const t = el.measureSvgText;
+        t.setAttribute("font-family", fontFamily);
+        t.setAttribute("font-size", fontSizeMm.toFixed(3));
+        // Unitless value in viewBox="0 0 210 297" equals exact mm!
+        t.setAttribute("letter-spacing", state.trackingMm !== 0 ? state.trackingMm.toFixed(3) : "0");
+        t.textContent = str;
+        let w = 0;
+        try {
+          const advance = t.getComputedTextLength();
+          const bbox = t.getBBox();
+          // Include rightmost inked pixel (bbox.x + bbox.width) to prevent slanted flourish overhang
+          w = Math.max(advance, bbox.x + bbox.width);
+        } catch (_) {
+          const pxScale = 10;
+          measureCtx.font = `${fontSizeMm * pxScale}px ${fontFamily}`;
+          w = measureCtx.measureText(str).width / pxScale + Math.max(0, state.trackingMm) * Math.max(0, str.length - 1);
+        }
+        return w;
+      }
+
+      function wrapTextToLines(rawText, maxWidthMm, fontFamily, fontSizeMm) {
+        const paragraphs = rawText.replace(/\r\n/g, "\n").split("\n");
+        const lines = [];
+
+        for (const para of paragraphs) {
+          const trimmed = para.trim();
+          if (trimmed === "") {
+            lines.push("");
+            continue;
+          }
+          const words = trimmed.split(/\s+/);
+          let current = "";
+
+          for (const word of words) {
+            const candidate = current ? `${current} ${word}` : word;
+            if (measureTextMm(candidate, fontFamily, fontSizeMm) <= maxWidthMm) {
+              current = candidate;
+            } else {
+              if (current) {
+                lines.push(current);
+              }
+              if (measureTextMm(word, fontFamily, fontSizeMm) > maxWidthMm) {
+                let chunk = "";
+                for (const ch of word) {
+                  if (!chunk || measureTextMm(chunk + ch, fontFamily, fontSizeMm) <= maxWidthMm) {
+                    chunk += ch;
+                  } else {
+                    lines.push(chunk);
+                    chunk = ch;
+                  }
+                }
+                current = chunk;
+              } else {
+                current = word;
+              }
+            }
+          }
+          if (current) lines.push(current);
+        }
+        return lines;
+      }
+
+      function parseRatio(ratioStr) {
+        const parts = ratioStr.split(":").map(Number);
+        return { asc: parts[0], x: parts[1], desc: parts[2] };
+      }
+
+      function createSvgEl(tag, attrs = {}) {
+        const node = document.createElementNS(SVG_NS, tag);
+        for (const [k, v] of Object.entries(attrs)) {
+          node.setAttribute(k, String(v));
+        }
+        return node;
+      }
+
+      function updateSpecimenUI(fontFamily, metrics) {
+        const firstLine = (state.text || "").split("\n").map((s) => s.trim()).find(Boolean) ||
+          "Man's chief end is to glorify God, and to enjoy him for ever.";
+        el.specimenLine.textContent = firstLine;
+        el.specimenLine.style.fontFamily = fontFamily;
+        const sizePx = state.scriptKey === "custom" ? 28 : SCRIPTS[state.scriptKey].specimenSize;
+        el.specimenLine.style.fontSize = `${sizePx}px`;
+
+        el.scriptSpecSummary.textContent = `${state.slantDeg}° · ${state.ratioStr}`;
+
+        if (state.scriptKey === "custom" && state.customFontName) {
+          el.specimenNote.textContent = `已加载本地字体「${state.customFontName}」 · 自动光学校准 ${(1 / metrics.opticalXRatio).toFixed(2)}×`;
+          return;
+        }
+        const cfg = SCRIPTS[state.scriptKey];
+        const ok = isFontActuallyAvailable(cfg.primaryCheckFont);
+        el.specimenNote.textContent = `${ok ? cfg.activeNote : cfg.fallbackNote} · 光学校准 ${(1 / metrics.opticalXRatio).toFixed(2)}×`;
+      }
+
+      function drawHeaderRightMeta(svg, contentRight, palette) {
+        const uiFont = "-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif";
+        const lineW = 26;
+        const dateVal = (state.practiceDate || "").trim();
+        const scribeVal = (state.scribeName || "").trim();
+
+        // Top right row 1: Date
+        if (dateVal) {
+          const dt = createSvgEl("text", {
+            x: contentRight,
+            y: 19.2,
+            fill: "#555d6b",
+            "font-family": uiFont,
+            "font-size": 2.85,
+            "text-anchor": "end"
+          });
+          dt.textContent = `Date: ${dateVal}`;
+          svg.appendChild(dt);
+        } else {
+          const dtLabel = createSvgEl("text", {
+            x: contentRight - lineW - 1.5,
+            y: 19.2,
+            fill: "#7c8494",
+            "font-family": uiFont,
+            "font-size": 2.75,
+            "text-anchor": "end"
+          });
+          dtLabel.textContent = "Date:";
+          svg.appendChild(dtLabel);
+          svg.appendChild(
+            createSvgEl("line", {
+              x1: contentRight - lineW,
+              y1: 19.5,
+              x2: contentRight,
+              y2: 19.5,
+              stroke: palette.secondary,
+              "stroke-width": 0.25
+            })
+          );
+        }
+
+        // Top right row 2: Scribe / 书写人
+        if (scribeVal) {
+          const sc = createSvgEl("text", {
+            x: contentRight,
+            y: 25.4,
+            fill: "#555d6b",
+            "font-family": uiFont,
+            "font-size": 2.85,
+            "text-anchor": "end"
+          });
+          sc.textContent = `书写人：${scribeVal}`;
+          svg.appendChild(sc);
+        } else {
+          const scLabel = createSvgEl("text", {
+            x: contentRight - lineW - 1.5,
+            y: 25.4,
+            fill: "#7c8494",
+            "font-family": uiFont,
+            "font-size": 2.75,
+            "text-anchor": "end"
+          });
+          scLabel.textContent = "书写人：";
+          svg.appendChild(scLabel);
+          svg.appendChild(
+            createSvgEl("line", {
+              x1: contentRight - lineW,
+              y1: 25.7,
+              x2: contentRight,
+              y2: 25.7,
+              stroke: palette.secondary,
+              "stroke-width": 0.25
+            })
+          );
+        }
+      }
+
+      function buildPageSvg(pageRows, pageIndex, totalPages, paper, geom, palette, fontFamily, fontSizeMm) {
+        const svg = createSvgEl("svg", {
+          xmlns: SVG_NS,
+          width: `${paper.w}mm`,
+          height: `${paper.h}mm`,
+          viewBox: `0 0 ${paper.w} ${paper.h}`
+        });
+
+        svg.appendChild(
+          createSvgEl("rect", {
+            x: 0,
+            y: 0,
+            width: paper.w,
+            height: paper.h,
+            fill: "#ffffff"
+          })
+        );
+
+        const defs = createSvgEl("defs");
+        svg.appendChild(defs);
+
+        const contentLeft = state.marginXMm;
+        const contentRight = paper.w - state.marginXMm;
+        const contentWidth = contentRight - contentLeft;
+        const uiFont = "-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif";
+
+        if (state.showHeader) {
+          if (pageIndex === 0) {
+            const titleText = createSvgEl("text", {
+              x: contentLeft,
+              y: 19.6,
+              fill: palette.header,
+              "font-family": fontFamily,
+              "font-size": 7.6,
+              "dominant-baseline": "alphabetic"
+            });
+            titleText.textContent = state.sheetTitle || "Calligraphy Practice Sheet";
+            svg.appendChild(titleText);
+
+            const subText = createSvgEl("text", {
+              x: contentLeft,
+              y: 25.4,
+              fill: "#646c7a",
+              "font-family": uiFont,
+              "font-size": 2.75,
+              "letter-spacing": "0.08"
+            });
+            subText.textContent = state.sheetSubtitle || "";
+            svg.appendChild(subText);
+
+            drawHeaderRightMeta(svg, contentRight, palette);
+
+            svg.appendChild(
+              createSvgEl("line", {
+                x1: contentLeft,
+                y1: 28.8,
+                x2: contentRight,
+                y2: 28.8,
+                stroke: palette.main,
+                "stroke-width": 0.28,
+                "stroke-opacity": 0.65
+              })
+            );
+          } else {
+            const running = createSvgEl("text", {
+              x: contentLeft,
+              y: 16,
+              fill: "#7c8494",
+              "font-family": uiFont,
+              "font-size": 2.65
+            });
+            running.textContent = `${state.sheetTitle}  ·  Page ${pageIndex + 1}`;
+            svg.appendChild(running);
+
+            const rightParts = [];
+            if ((state.practiceDate || "").trim()) rightParts.push(state.practiceDate.trim());
+            if ((state.scribeName || "").trim()) rightParts.push(state.scribeName.trim());
+            if (rightParts.length > 0) {
+              const runRight = createSvgEl("text", {
+                x: contentRight,
+                y: 16,
+                fill: "#7c8494",
+                "font-family": uiFont,
+                "font-size": 2.65,
+                "text-anchor": "end"
+              });
+              runRight.textContent = rightParts.join("  ·  ");
+              svg.appendChild(runRight);
+            }
+
+            svg.appendChild(
+              createSvgEl("line", {
+                x1: contentLeft,
+                y1: 18.6,
+                x2: contentRight,
+                y2: 18.6,
+                stroke: palette.secondary,
+                "stroke-width": 0.22
+              })
+            );
+          }
+        }
+
+        const rad = (state.slantDeg * Math.PI) / 180;
+        const dxForBand = geom.bandHeight / Math.tan(rad);
+
+        pageRows.forEach((row, idx) => {
+          const yTop = geom.startY + idx * (geom.bandHeight + state.rowGapMm);
+          const yAsc = yTop;
+          const yWaist = yTop + geom.ascMm;
+          const yBase = yWaist + geom.xMm;
+          const yDesc = yBase + geom.descMm;
+
+          const clipId = `clip-p${pageIndex}-r${idx}`;
+          const clip = createSvgEl("clipPath", { id: clipId });
+          clip.appendChild(
+            createSvgEl("rect", {
+              x: contentLeft,
+              y: yAsc,
+              width: contentWidth,
+              height: geom.bandHeight
+            })
+          );
+          defs.appendChild(clip);
+
+          const rowGroup = createSvgEl("g");
+
+          if (state.showXBand) {
+            rowGroup.appendChild(
+              createSvgEl("rect", {
+                x: contentLeft,
+                y: yWaist,
+                width: contentWidth,
+                height: geom.xMm,
+                fill: palette.band
+              })
+            );
+          }
+
+          if (state.slantStepMm > 0) {
+            const slantGroup = createSvgEl("g", {
+              "clip-path": `url(#${clipId})`,
+              stroke: palette.slant,
+              "stroke-width": 0.16
+            });
+            const xStart = contentLeft - Math.abs(dxForBand) - state.slantStepMm;
+            const xEnd = contentRight + Math.abs(dxForBand) + state.slantStepMm;
+            for (let x = xStart; x <= xEnd; x += state.slantStepMm) {
+              slantGroup.appendChild(
+                createSvgEl("line", {
+                  x1: x.toFixed(2),
+                  y1: yDesc.toFixed(2),
+                  x2: (x + dxForBand).toFixed(2),
+                  y2: yAsc.toFixed(2)
+                })
+              );
+            }
+            rowGroup.appendChild(slantGroup);
+          }
+
+          // 4 horizontal guides
+          rowGroup.appendChild(
+            createSvgEl("line", {
+              x1: contentLeft,
+              y1: yAsc,
+              x2: contentRight,
+              y2: yAsc,
+              stroke: palette.secondary,
+              "stroke-width": 0.2,
+              "stroke-dasharray": "1.6 1.2"
+            })
+          );
+          rowGroup.appendChild(
+            createSvgEl("line", {
+              x1: contentLeft,
+              y1: yWaist,
+              x2: contentRight,
+              y2: yWaist,
+              stroke: palette.main,
+              "stroke-width": 0.26
+            })
+          );
+          rowGroup.appendChild(
+            createSvgEl("line", {
+              x1: contentLeft,
+              y1: yBase,
+              x2: contentRight,
+              y2: yBase,
+              stroke: palette.main,
+              "stroke-width": 0.38
+            })
+          );
+          rowGroup.appendChild(
+            createSvgEl("line", {
+              x1: contentLeft,
+              y1: yDesc,
+              x2: contentRight,
+              y2: yDesc,
+              stroke: palette.secondary,
+              "stroke-width": 0.2,
+              "stroke-dasharray": "1.6 1.2"
+            })
+          );
+
+          // Left & right frame hairlines
+          rowGroup.appendChild(
+            createSvgEl("line", {
+              x1: contentLeft,
+              y1: yAsc,
+              x2: contentLeft,
+              y2: yDesc,
+              stroke: palette.secondary,
+              "stroke-width": 0.2
+            })
+          );
+          rowGroup.appendChild(
+            createSvgEl("line", {
+              x1: contentRight,
+              y1: yAsc,
+              x2: contentRight,
+              y2: yDesc,
+              stroke: palette.secondary,
+              "stroke-width": 0.2
+            })
+          );
+
+          if ((state.practiceMode === "alternate" || state.practiceMode === "fade") && row.text && row.opacityFactor >= 0.9) {
+            rowGroup.appendChild(
+              createSvgEl("circle", {
+                cx: contentLeft - 3.2,
+                cy: (yWaist + yBase) / 2,
+                r: 0.6,
+                fill: palette.main,
+                "fill-opacity": 0.55
+              })
+            );
+          }
+
+          if (row.text && !row.isBlank) {
+            const opacity = Math.max(0.06, Math.min(0.85, state.traceOpacity * (row.opacityFactor || 1)));
+            const textNode = createSvgEl("text", {
+              x: contentLeft + 3.6,
+              y: (yBase + state.baselineOffsetMm).toFixed(3),
+              fill: palette.ink,
+              "fill-opacity": opacity.toFixed(2),
+              "font-family": fontFamily,
+              "font-size": fontSizeMm.toFixed(3),
+              "dominant-baseline": "alphabetic",
+              // Bare user-unit number = exact mm inside viewBox="0 0 W H" (fixes tracking overflow!)
+              "letter-spacing": state.trackingMm !== 0 ? state.trackingMm.toFixed(3) : "0"
+            });
+            textNode.textContent = row.text;
+            rowGroup.appendChild(textNode);
+          }
+
+          svg.appendChild(rowGroup);
+        });
+
+        if (state.showHeader) {
+          const footerY = paper.h - 10.5;
+          const styleName = state.practiceStyle === "daily" ? "日常书写" : "书法练习";
+          const leftFoot = createSvgEl("text", {
+            x: contentLeft,
+            y: footerY,
+            fill: "#8b93a2",
+            "font-family": uiFont,
+            "font-size": 2.35
+          });
+          leftFoot.textContent = `Scriptorium · ${getActiveScriptLabel()} · ${styleName} · ${state.slantDeg}° · ${state.ratioStr} · x = ${state.xHeightMm.toFixed(1)} mm`;
+          svg.appendChild(leftFoot);
+
+          const rightFoot = createSvgEl("text", {
+            x: contentRight,
+            y: footerY,
+            fill: "#8b93a2",
+            "font-family": uiFont,
+            "font-size": 2.35,
+            "text-anchor": "end"
+          });
+          rightFoot.textContent = `${pageIndex + 1} / ${totalPages}`;
+          svg.appendChild(rightFoot);
+        }
+
+        return svg;
+      }
+
+      function renderAllPages() {
+        const paper = PAPERS[state.paperKey];
+        el.dynamicPageStyle.textContent = `@page { size: ${paper.w}mm ${paper.h}mm; margin: 0; }`;
+
+        const fontFamily = getActiveFontFamily();
+        const metrics = calibrateFontMetrics(fontFamily);
+        updateSpecimenUI(fontFamily, metrics);
+
+        const ratio = parseRatio(state.ratioStr);
+        const unitMm = state.xHeightMm / ratio.x;
+        const ascMm = unitMm * ratio.asc;
+        const xMm = state.xHeightMm;
+        const descMm = unitMm * ratio.desc;
+        const bandHeight = ascMm + xMm + descMm;
+
+        const contentWidth = paper.w - 2 * state.marginXMm;
+        // 3.6mm left inset (clears leftward descender loops like g/j/f) + 3.2mm right buffer
+        const textMaxWidth = Math.max(36, contentWidth - 6.8);
+
+        const startYPage1 = state.showHeader ? 34.5 : 17;
+        const startYNext = state.showHeader ? 23.5 : 17;
+        const marginBottom = 18.5;
+
+        const usableH1 = paper.h - startYPage1 - marginBottom;
+        const usableHNext = paper.h - startYNext - marginBottom;
+
+        const rawRows1 = Math.max(1, Math.floor((usableH1 + state.rowGapMm) / (bandHeight + state.rowGapMm)));
+        const rawRowsNext = Math.max(1, Math.floor((usableHNext + state.rowGapMm) / (bandHeight + state.rowGapMm)));
+
+        const groupSize = state.practiceMode === "alternate" ? 2 : state.practiceMode === "fade" ? 3 : 1;
+        const rowsPerPage1 = rawRows1 >= groupSize ? Math.floor(rawRows1 / groupSize) * groupSize : rawRows1;
+        const rowsPerPageNext = rawRowsNext >= groupSize ? Math.floor(rawRowsNext / groupSize) * groupSize : rawRowsNext;
+
+        const allRows = [];
+        if (state.practiceMode === "blank") {
+          for (let i = 0; i < rowsPerPage1; i++) {
+            allRows.push({ text: "", isBlank: true, opacityFactor: 0 });
+          }
+        } else {
+          const wrapped = wrapTextToLines(state.text || "", textMaxWidth, fontFamily, metrics.fontSizeMm);
+          for (const line of wrapped) {
+            if (line === "") {
+              if (state.practiceMode === "trace") {
+                allRows.push({ text: "", isBlank: true, opacityFactor: 0 });
+              }
+              continue;
+            }
+            if (state.practiceMode === "trace") {
+              allRows.push({ text: line, isBlank: false, opacityFactor: 1 });
+            } else if (state.practiceMode === "alternate") {
+              allRows.push({ text: line, isBlank: false, opacityFactor: 1 });
+              allRows.push({ text: "", isBlank: true, opacityFactor: 0 });
+            } else if (state.practiceMode === "fade") {
+              allRows.push({ text: line, isBlank: false, opacityFactor: 1 });
+              allRows.push({ text: line, isBlank: false, opacityFactor: 0.45 });
+              allRows.push({ text: "", isBlank: true, opacityFactor: 0 });
+            }
+          }
+          if (allRows.length === 0) {
+            for (let i = 0; i < rowsPerPage1; i++) {
+              allRows.push({ text: "", isBlank: true, opacityFactor: 0 });
+            }
+          }
+        }
+
+        const pages = [];
+        let cursor = 0;
+        while (cursor < allRows.length) {
+          const cap = pages.length === 0 ? rowsPerPage1 : rowsPerPageNext;
+          const slice = allRows.slice(cursor, cursor + cap);
+          while (slice.length < cap) {
+            slice.push({ text: "", isBlank: true, opacityFactor: 0 });
+          }
+          pages.push(slice);
+          cursor += cap;
+        }
+
+        const palette = PALETTES[state.paletteKey];
+        el.pagesContainer.innerHTML = "";
+
+        const targetWidthPx = Math.round(paper.w * 3.7795 * state.zoom);
+
+        pages.forEach((pageRows, idx) => {
+          const geom = {
+            ascMm,
+            xMm,
+            descMm,
+            bandHeight,
+            startY: idx === 0 ? startYPage1 : startYNext
+          };
+          const svg = buildPageSvg(pageRows, idx, pages.length, paper, geom, palette, fontFamily, metrics.fontSizeMm);
+          const frame = document.createElement("div");
+          frame.className = "sheet-frame";
+          frame.style.width = `${targetWidthPx}px`;
+          frame.appendChild(svg);
+          el.pagesContainer.appendChild(frame);
+        });
+
+        const styleLabel = state.practiceStyle === "daily" ? "日常书写练习" : "书法练习";
+        const wordCount = (state.text || "").trim() ? (state.text || "").trim().split(/\s+/).length : 0;
+        el.textStats.textContent = `当前 ${wordCount} 词 · ${styleLabel} · 预计生成 ${pages.length} 页${paper.label}字帖（单页 ${rowsPerPage1} 行标准格）`;
+        el.topbarSpec.textContent = `${styleLabel} · ${state.slantDeg}° · 共 ${pages.length} 页`;
+        el.previewMeta.textContent = `${paper.label}（${paper.w} × ${paper.h} mm） · ${styleLabel} · ${state.slantDeg}° · ${state.ratioStr} · x = ${state.xHeightMm.toFixed(1)} mm · 单页 ${rowsPerPage1} 行 · 共 ${pages.length} 页`;
+        el.printSummary.textContent = `${paper.label}（${paper.w} × ${paper.h} mm） · ${styleLabel} · 共 ${pages.length} 页 · 单页 ${rowsPerPage1} 行标准格`;
+      }
+
+      function syncControlsFromState() {
+        el.wscPicker.classList.toggle("is-hidden", state.sampleKey !== "wsc");
+        el.wscStartSelect.value = String(state.wscStart);
+        el.wscEndSelect.value = String(state.wscEnd);
+        el.wscAnswersOnly.checked = state.wscAnswersOnly;
+        el.textInput.value = state.text;
+        el.sheetTitleInput.value = state.sheetTitle;
+        el.sheetSubtitleInput.value = state.sheetSubtitle;
+        el.practiceDateInput.value = state.practiceDate;
+        el.scribeNameInput.value = state.scribeName;
+        el.paperSelect.value = state.paperKey;
+        el.marginInput.value = state.marginXMm;
+        el.marginVal.textContent = `${state.marginXMm} mm`;
+        el.traceOpacityInput.value = Math.round(state.traceOpacity * 100);
+        el.traceOpacityVal.textContent = `${Math.round(state.traceOpacity * 100)}%`;
+        el.scaleAdjust.value = state.scaleAdjustPct;
+        el.scaleAdjustVal.textContent = `${state.scaleAdjustPct}%`;
+        el.baselineOffset.value = state.baselineOffsetMm;
+        el.baselineOffsetVal.textContent = `${state.baselineOffsetMm.toFixed(1)} mm`;
+        el.trackingInput.value = state.trackingMm;
+        el.trackingVal.textContent = `${state.trackingMm.toFixed(2)} mm`;
+        el.showHeaderToggle.checked = state.showHeader;
+        el.showXBandToggle.checked = state.showXBand;
+      }
+
+      // Navigation tabs
+      el.tabs.input.addEventListener("click", () => switchTab("input"));
+      el.tabs.preview.addEventListener("click", () => switchTab("preview"));
+      el.tabs.print.addEventListener("click", () => switchTab("print"));
+      el.btnGoPreview.addEventListener("click", () => switchTab("preview"));
+
+      // Sample & WSC 107 bindings
+      el.sampleSelect.addEventListener("change", () => {
+        const key = el.sampleSelect.value;
+        state.sampleKey = key;
+        if (key === "wsc") {
+          applyWscRangeToText();
+        } else if (OTHER_SAMPLES[key]) {
+          state.text = OTHER_SAMPLES[key].text;
+          state.sheetTitle = OTHER_SAMPLES[key].title;
+          state.sheetSubtitle = OTHER_SAMPLES[key].subtitle;
+        }
+        syncControlsFromState();
+        renderAllPages();
+      });
+
+      el.wscSectionSelect.addEventListener("change", () => {
+        const [s, e] = el.wscSectionSelect.value.split("-").map(Number);
+        state.wscStart = s;
+        state.wscEnd = e;
+        applyWscRangeToText();
+        syncControlsFromState();
+        renderAllPages();
+      });
+
+      el.wscStartSelect.addEventListener("change", () => {
+        state.wscStart = Number(el.wscStartSelect.value);
+        if (state.wscEnd < state.wscStart) {
+          state.wscEnd = state.wscStart;
+        }
+        applyWscRangeToText();
+        syncControlsFromState();
+        renderAllPages();
+      });
+
+      el.wscEndSelect.addEventListener("change", () => {
+        state.wscEnd = Number(el.wscEndSelect.value);
+        if (state.wscEnd < state.wscStart) {
+          state.wscStart = state.wscEnd;
+        }
+        applyWscRangeToText();
+        syncControlsFromState();
+        renderAllPages();
+      });
+
+      el.wscAnswersOnly.addEventListener("change", () => {
+        state.wscAnswersOnly = el.wscAnswersOnly.checked;
+        applyWscRangeToText();
+        syncControlsFromState();
+        renderAllPages();
+      });
+
+      el.textInput.addEventListener("input", () => {
+        state.text = el.textInput.value;
+        state.sampleKey = "custom";
+        el.sampleSelect.value = "custom";
+        el.wscPicker.classList.add("is-hidden");
+        renderAllPages();
+      });
+
+      el.btnClearText.addEventListener("click", () => {
+        state.text = "";
+        state.sampleKey = "custom";
+        el.sampleSelect.value = "custom";
+        el.wscPicker.classList.add("is-hidden");
+        el.textInput.value = "";
+        el.textInput.focus();
+        renderAllPages();
+      });
+
+      el.sheetTitleInput.addEventListener("input", () => {
+        state.sheetTitle = el.sheetTitleInput.value;
+        renderAllPages();
+      });
+
+      el.sheetSubtitleInput.addEventListener("input", () => {
+        state.sheetSubtitle = el.sheetSubtitleInput.value;
+        renderAllPages();
+      });
+
+      el.practiceDateInput.addEventListener("input", () => {
+        state.practiceDate = el.practiceDateInput.value;
+        renderAllPages();
+      });
+
+      el.scribeNameInput.addEventListener("input", () => {
+        state.scribeName = el.scribeNameInput.value;
+        renderAllPages();
+      });
+
+      el.scriptSelect.addEventListener("change", () => {
+        state.scriptKey = el.scriptSelect.value;
+        state.scaleAdjustPct = 100;
+        state.baselineOffsetMm = 0;
+        applyPracticeStyleGeometry();
+        syncControlsFromState();
+        renderAllPages();
+      });
+
+      el.customFontInput.addEventListener("change", async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        try {
+          const buf = await file.arrayBuffer();
+          const cleanName = file.name.replace(/\.[^.]+$/, "");
+          const fontFace = new FontFace(cleanName, buf);
+          await fontFace.load();
+          document.fonts.add(fontFace);
+          state.customFontName = cleanName;
+          state.scriptKey = "custom";
+
+          let opt = el.scriptSelect.querySelector('option[value="custom"]');
+          if (!opt) {
+            opt = document.createElement("option");
+            opt.value = "custom";
+            el.scriptSelect.appendChild(opt);
+          }
+          opt.textContent = `本地导入 · ${cleanName}`;
+          el.scriptSelect.value = "custom";
+          el.customFontLabel.textContent = `已导入：${file.name}`;
+          renderAllPages();
+        } catch (err) {
+          el.specimenNote.textContent = `字体加载失败：${err.message}`;
+        }
+      });
+
+      // Preview & Print settings bindings
+      document.querySelectorAll('input[name="practiceStyle"]').forEach((radio) => {
+        radio.addEventListener("change", () => {
+          if (radio.checked) {
+            state.practiceStyle = radio.value;
+            applyPracticeStyleGeometry();
+            syncControlsFromState();
+            renderAllPages();
+          }
+        });
+      });
+
+      document.querySelectorAll('input[name="practiceMode"]').forEach((radio) => {
+        radio.addEventListener("change", () => {
+          if (radio.checked) {
+            state.practiceMode = radio.value;
+            renderAllPages();
+          }
+        });
+      });
+
+      document.querySelectorAll('input[name="gridPalette"]').forEach((radio) => {
+        radio.addEventListener("change", () => {
+          if (radio.checked) {
+            state.paletteKey = radio.value;
+            renderAllPages();
+          }
+        });
+      });
+
+      document.querySelectorAll('input[name="zoomLevel"]').forEach((radio) => {
+        radio.addEventListener("change", () => {
+          if (radio.checked) {
+            state.zoom = Number(radio.value);
+            renderAllPages();
+          }
+        });
+      });
+
+      el.paperSelect.addEventListener("change", () => {
+        state.paperKey = el.paperSelect.value;
+        renderAllPages();
+      });
+
+      el.marginInput.addEventListener("input", () => {
+        state.marginXMm = Number(el.marginInput.value);
+        el.marginVal.textContent = `${state.marginXMm} mm`;
+        renderAllPages();
+      });
+
+      el.traceOpacityInput.addEventListener("input", () => {
+        const pct = Number(el.traceOpacityInput.value);
+        state.traceOpacity = pct / 100;
+        el.traceOpacityVal.textContent = `${pct}%`;
+        renderAllPages();
+      });
+
+      el.scaleAdjust.addEventListener("input", () => {
+        state.scaleAdjustPct = Number(el.scaleAdjust.value);
+        el.scaleAdjustVal.textContent = `${state.scaleAdjustPct}%`;
+        renderAllPages();
+      });
+
+      el.baselineOffset.addEventListener("input", () => {
+        state.baselineOffsetMm = Number(el.baselineOffset.value);
+        el.baselineOffsetVal.textContent = `${state.baselineOffsetMm.toFixed(1)} mm`;
+        renderAllPages();
+      });
+
+      el.trackingInput.addEventListener("input", () => {
+        state.trackingMm = Number(el.trackingInput.value);
+        el.trackingVal.textContent = `${state.trackingMm.toFixed(2)} mm`;
+        renderAllPages();
+      });
+
+      el.showHeaderToggle.addEventListener("change", () => {
+        state.showHeader = el.showHeaderToggle.checked;
+        renderAllPages();
+      });
+
+      el.showXBandToggle.addEventListener("change", () => {
+        state.showXBand = el.showXBandToggle.checked;
+        renderAllPages();
+      });
+
+      el.btnPreviewPrint.addEventListener("click", () => window.print());
+      el.btnPrintNow.addEventListener("click", () => window.print());
+
+      el.btnDownloadSvg.addEventListener("click", () => {
+        const svgs = el.pagesContainer.querySelectorAll("svg");
+        const slug = (state.sheetTitle || "calligraphy-sheet")
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, "-")
+          .replace(/^-|-$/g, "") || "sheet";
+
+        svgs.forEach((svg, idx) => {
+          const serializer = new XMLSerializer();
+          const source = '<?xml version="1.0" encoding="UTF-8"?>\n' + serializer.serializeToString(svg);
+          const blob = new Blob([source], { type: "image/svg+xml;charset=utf-8" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = svgs.length > 1 ? `${slug}-p${idx + 1}.svg` : `${slug}.svg`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+        });
+      });
+
+      // Init
+      populateWscNumberSelects();
+      applyWscRangeToText();
+      applyPracticeStyleGeometry();
+
+      // URL hash helpers for QA (#input | #preview | #preview-wide-tracking | #print)
+      const initialHash = (window.location.hash || "").replace("#", "");
+      if (initialHash === "preview-wide-tracking") {
+        state.trackingMm = 1.6;
+        state.scribeName = "Howard";
+        switchTab("preview");
+      } else if (initialHash === "preview" || initialHash === "print" || initialHash === "input") {
+        switchTab(initialHash);
+      }
+
+      syncControlsFromState();
+      renderAllPages();
+    })();
+  </script>
+</body>
+</html>
